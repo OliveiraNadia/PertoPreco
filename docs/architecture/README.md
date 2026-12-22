@@ -43,12 +43,12 @@ flowchart LR
     sl -->|REST: validar produto| pr
     sl -->|REST: lookup de preços| pc
 
-    sm -. eventos .-> mq
-    pr -. eventos .-> mq
-    pc -. eventos .-> mq
-    mq -. prices.references .-> pc
-    mq -. shoppinglists.products .-> sl
-    mq -. notifications.teams .-> nt
+    sm -.->|eventos| mq
+    pr -.->|eventos| mq
+    pc -.->|eventos| mq
+    mq -.->|prices.references| pc
+    mq -.->|shoppinglists.products| sl
+    mq -.->|notifications.teams| nt
     nt -->|HTTPS POST Adaptive Card| teams([Microsoft Teams])
 ```
 
