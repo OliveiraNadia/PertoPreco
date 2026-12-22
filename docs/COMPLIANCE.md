@@ -36,7 +36,7 @@ Um item só é **CONCLUÍDO** se tiver implementação funcional e evidência re
    - No canal: ⋯ → Workflows → "Enviar alertas de webhook a um canal" e copie a URL.
    - Coloque a URL em `.env` como `TEAMS_WEBHOOK_URL=...` e rode `docker compose up -d notifications`.
    - Rode `curl -X POST localhost:5105/api/notifications/test` e depois cadastre um supermercado.
-   - Capture a mensagem do canal em `docs/evidence/screenshots/12-teams-mensagem.png` e atualize os quadros (critério 8 → CONCLUÍDO).
+   - Capture a mensagem do canal em `docs/evidence/screenshots/13-teams-mensagem.png` e atualize os quadros (critério 8 → CONCLUÍDO).
 2. **Vídeo**:
    - Grave seguindo o roteiro (≈ 10 min).
    - Coloque o link do Loom no slide 16 da apresentação e no README.
