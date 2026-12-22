@@ -9,7 +9,7 @@ COPY BuildingBlocks/ BuildingBlocks/
 COPY Supermarkets/ Supermarkets/
 RUN dotnet publish Supermarkets/PertoPreco.Supermarkets.Api/PertoPreco.Supermarkets.Api.csproj -c Release -o /app --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS runtime
 WORKDIR /app
 # Apply Alpine security fixes published after the base image was built.
 RUN apk upgrade --no-cache && adduser -D -u 10001 appuser
