@@ -1,5 +1,5 @@
 # Build context: ./backend
-FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0-alpine AS build
 WORKDIR /src
 COPY Directory.Build.props Directory.Packages.props ./
 COPY BuildingBlocks/PertoPreco.BuildingBlocks/PertoPreco.BuildingBlocks.csproj BuildingBlocks/PertoPreco.BuildingBlocks/
