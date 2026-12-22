@@ -1,0 +1,146 @@
+name: pertopreco
+
+x-dotnet-service: &dotnet-service
+  restart: unless-stopped
+  networks: [backend, edge]
+  depends_on:
+    postgres: { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
+  healthcheck:
+    test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health/live >/dev/null || exit 1"]
+    interval: 10s
+    timeout: 3s
+    start_period: 30s
+    retries: 6
+
+x-rabbit-env: &rabbit-env
+  RabbitMq__Host: rabbitmq
+  RabbitMq__User: ${RABBITMQ_USER:-pertopreco}
+  RabbitMq__Password: ${RABBITMQ_PASSWORD:-pertopreco}
+  ASPNETCORE_ENVIRONMENT: Production
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_local_pass}
+      SUPERMARKETS_DB_PASSWORD: ${SUPERMARKETS_DB_PASSWORD:-supermarkets_pass}
+      PRODUCTS_DB_PASSWORD: ${PRODUCTS_DB_PASSWORD:-products_pass}
+      PRICES_DB_PASSWORD: ${PRICES_DB_PASSWORD:-prices_pass}
+      SHOPPINGLISTS_DB_PASSWORD: ${SHOPPINGLISTS_DB_PASSWORD:-shoppinglists_pass}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infrastructure/database/init:/docker-entrypoint-initdb.d:ro
+    ports: ["127.0.0.1:5433:5432"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shoppinglists_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    hostname: pertopreco-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-pertopreco}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-pertopreco}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    ports: ["127.0.0.1:5672:5672", "127.0.0.1:15672:15672"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  supermarkets:
+    <<: *dotnet-service
+    image: pertopreco/supermarkets-api:local
+    build: { context: ./backend, dockerfile: Supermarkets/PertoPreco.Supermarkets.Api/Dockerfile }
+    environment:
+      <<: *rabbit-env
+      ConnectionStrings__Database: Host=postgres;Database=supermarkets_db;Username=supermarkets_user;Password=${SUPERMARKETS_DB_PASSWORD:-supermarkets_pass}
+    ports: ["5101:8080"]
+
+  products:
+    <<: *dotnet-service
+    image: pertopreco/products-api:local
+    build: { context: ./backend, dockerfile: Products/PertoPreco.Products.Api/Dockerfile }
+    environment:
+      <<: *rabbit-env
+      ConnectionStrings__Database: Host=postgres;Database=products_db;Username=products_user;Password=${PRODUCTS_DB_PASSWORD:-products_pass}
+    ports: ["5102:8080"]
+
+  prices:
+    <<: *dotnet-service
+    image: pertopreco/prices-offers-api:local
+    build: { context: ./backend, dockerfile: PricesOffers/PertoPreco.PricesOffers.Api/Dockerfile }
+    environment:
+      <<: *rabbit-env
+      ConnectionStrings__Database: Host=postgres;Database=prices_db;Username=prices_user;Password=${PRICES_DB_PASSWORD:-prices_pass}
+    ports: ["5103:8080"]
+
+  shopping-lists:
+    <<: *dotnet-service
+    image: pertopreco/shopping-lists-api:local
+    build: { context: ./backend, dockerfile: ShoppingLists/PertoPreco.ShoppingLists.Api/Dockerfile }
+    environment:
+      <<: *rabbit-env
+      ConnectionStrings__Database: Host=postgres;Database=shoppinglists_db;Username=shoppinglists_user;Password=${SHOPPINGLISTS_DB_PASSWORD:-shoppinglists_pass}
+      Services__Products: http://products:8080
+      Services__Supermarkets: http://supermarkets:8080
+      Services__Prices: http://prices:8080
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      products: { condition: service_healthy }
+      supermarkets: { condition: service_healthy }
+      prices: { condition: service_healthy }
+    ports: ["5104:8080"]
+
+  notifications:
+    <<: *dotnet-service
+    image: pertopreco/notifications-worker:local
+    build: { context: ./backend, dockerfile: Notifications/PertoPreco.Notifications.Worker/Dockerfile }
+    environment:
+      <<: *rabbit-env
+      Teams__WebhookUrl: ${TEAMS_WEBHOOK_URL:-}
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+    ports: ["5105:8080"]
+
+  frontend:
+    image: pertopreco/frontend:local
+    build: { context: ./frontend }
+    restart: unless-stopped
+    networks: [edge]
+    ports: ["${FRONTEND_PORT:-8080}:80"]
+    depends_on:
+      supermarkets: { condition: service_healthy }
+      products: { condition: service_healthy }
+      prices: { condition: service_healthy }
+      shopping-lists: { condition: service_healthy }
+      notifications: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+networks:
+  backend:
+    name: pertopreco-backend
+  edge:
+    name: pertopreco-edge
+
+volumes:
+  pgdata:
+    name: pertopreco-pgdata
+  rabbitmq-data:
+    name: pertopreco-rabbitmq-data

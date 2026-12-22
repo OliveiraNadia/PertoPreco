@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>PertoPreco.Notifications.Worker</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\PertoPreco.BuildingBlocks\PertoPreco.BuildingBlocks.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PertoPreco.UnitTests" />
+    <InternalsVisibleTo Include="PertoPreco.IntegrationTests" />
+  </ItemGroup>
+</Project>

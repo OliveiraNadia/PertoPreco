@@ -1,0 +1,41 @@
+name: CD (AWS) — condicionado à configuração do ambiente
+
+# Etapa de entrega contínua prevista no Trabalho 1 (ECR + ECS Fargate).
+# Só executa quando o repositório tiver a variável AWS_DEPLOY_ENABLED=true e os segredos da AWS configurados.
+# Sem esse ambiente, o pipeline de CI (ci.yml) entrega as imagens validadas no GHCR.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    if: vars.AWS_DEPLOY_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    environment: production
+    strategy:
+      matrix:
+        service: [supermarkets-api, products-api, prices-offers-api, shopping-lists-api, notifications-worker, frontend]
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'sa-east-1' }}
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+      - name: Copiar imagem validada do GHCR para o ECR
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          SRC=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/pertopreco-${{ matrix.service }}:sha-${SHA::7}
+          DST=${{ steps.ecr.outputs.registry }}/pertopreco-${{ matrix.service }}:sha-${SHA::7}
+          docker pull "$SRC" && docker tag "$SRC" "$DST" && docker push "$DST"
+      - name: Atualizar serviço no ECS (rolling deploy)
+        run: aws ecs update-service --cluster pertopreco --service ${{ matrix.service }} --force-new-deployment

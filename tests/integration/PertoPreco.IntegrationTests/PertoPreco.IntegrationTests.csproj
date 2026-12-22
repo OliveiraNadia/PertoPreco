@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="Testcontainers.RabbitMq" />
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="coverlet.collector" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\backend\Supermarkets\PertoPreco.Supermarkets.Api\PertoPreco.Supermarkets.Api.csproj" />
+    <ProjectReference Include="..\..\..\backend\Products\PertoPreco.Products.Api\PertoPreco.Products.Api.csproj" />
+    <ProjectReference Include="..\..\..\backend\PricesOffers\PertoPreco.PricesOffers.Api\PertoPreco.PricesOffers.Api.csproj" />
+    <ProjectReference Include="..\..\..\backend\ShoppingLists\PertoPreco.ShoppingLists.Api\PertoPreco.ShoppingLists.Api.csproj" />
+    <ProjectReference Include="..\..\..\backend\Notifications\PertoPreco.Notifications.Worker\PertoPreco.Notifications.Worker.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="FluentAssertions" />
+  </ItemGroup>
+</Project>

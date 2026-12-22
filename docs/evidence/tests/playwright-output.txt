@@ -1,0 +1,26 @@
+
+Running 21 tests using 1 worker
+
+  ✓   1 [desktop-chromium] › tests/app.spec.ts:4:3 › Abertura da aplicação › dashboard carrega indicadores reais das APIs (273ms)
+  ✓   2 [desktop-chromium] › tests/app.spec.ts:14:3 › Abertura da aplicação › navegação lateral leva a todas as telas (419ms)
+  ✓   3 [desktop-chromium] › tests/compare.spec.ts:9:3 › Comparador de preços e ranking › exibe ranking, total por loja, distância e economia (menor total) (233ms)
+  ✓   4 [desktop-chromium] › tests/compare.spec.ts:23:3 › Comparador de preços e ranking › mostra preço por produto, sem preço e desatualizado (132ms)
+  ✓   5 [desktop-chromium] › tests/compare.spec.ts:30:3 › Comparador de preços e ranking › ordena por menor distância e por custo-benefício (235ms)
+  ✓   6 [desktop-chromium] › tests/compare.spec.ts:37:3 › Comparador de preços e ranking › raio maior inclui loja distante; raio pequeno sem lojas sugere ampliar (CT12) (1.8s)
+  ✓   7 [desktop-chromium] › tests/errors.spec.ts:4:3 › Tratamento de erros na interface › falha de serviço mostra erro e permite tentar novamente (251ms)
+  ✓   8 [desktop-chromium] › tests/errors.spec.ts:16:3 › Tratamento de erros na interface › servidor fora do ar mostra mensagem de conexão (92ms)
+  ✓   9 [desktop-chromium] › tests/errors.spec.ts:22:3 › Tratamento de erros na interface › indicador de carregamento é exibido enquanto a API responde (1.4s)
+  ✓  10 [desktop-chromium] › tests/errors.spec.ts:29:3 › Tratamento de erros na interface › rota inexistente mostra página não encontrada (94ms)
+  ✓  11 [desktop-chromium] › tests/prices.spec.ts:5:3 › Preços e ofertas › publica preço associado a produto e unidade, edita como oferta e consulta histórico (1.1s)
+  ✓  12 [desktop-chromium] › tests/prices.spec.ts:41:3 › Preços e ofertas › valida preço maior que zero e preço normal da oferta (468ms)
+  ✓  13 [desktop-chromium] › tests/prices.spec.ts:54:3 › Preços e ofertas › mostra preço em revisão (CT15) e desatualizado (CT10) da carga inicial (113ms)
+  ✓  14 [desktop-chromium] › tests/products.spec.ts:5:3 › Catálogo de produtos › cadastra, pesquisa por nome e EAN, edita e inativa (1.9s)
+  ✓  15 [desktop-chromium] › tests/products.spec.ts:37:3 › Catálogo de produtos › CT06 — pesquisa sem resultado mostra estado vazio (916ms)
+  ✓  16 [desktop-chromium] › tests/products.spec.ts:44:3 › Catálogo de produtos › EAN inválido e EAN duplicado são rejeitados com mensagem (472ms)
+  ✓  17 [desktop-chromium] › tests/shopping-list.spec.ts:5:3 › Lista de compras › cria lista, inclui produtos, altera quantidades e remove itens (1.4s)
+  ✓  18 [desktop-chromium] › tests/supermarkets.spec.ts:5:3 › Cadastro de supermercados › cadastra supermercado, adiciona unidade e aprova (819ms)
+  ✓  19 [desktop-chromium] › tests/supermarkets.spec.ts:35:3 › Cadastro de supermercados › edita e inativa supermercado (exclusão lógica) (763ms)
+  ✓  20 [desktop-chromium] › tests/supermarkets.spec.ts:52:3 › Cadastro de supermercados › valida CNPJ no formulário (403ms)
+  ✓  21 [mobile-chromium] › tests/responsive.spec.ts:3:1 › layout responsivo: menu móvel e comparador em tela pequena (660ms)
+
+  21 passed (14.5s)

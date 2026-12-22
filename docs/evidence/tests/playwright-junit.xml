@@ -1,0 +1,60 @@
+<testsuites id="" name="" tests="21" failures="0" skipped="0" errors="0" time="14.545317">
+<testsuite name="app.spec.ts" timestamp="2026-12-22T01:01:17.556Z" hostname="desktop-chromium" tests="2" failures="0" skipped="0" time="0.692" errors="0">
+<testcase name="Abertura da aplicação › dashboard carrega indicadores reais das APIs" classname="app.spec.ts" time="0.273">
+</testcase>
+<testcase name="Abertura da aplicação › navegação lateral leva a todas as telas" classname="app.spec.ts" time="0.419">
+</testcase>
+</testsuite>
+<testsuite name="compare.spec.ts" timestamp="2026-12-22T01:01:17.556Z" hostname="desktop-chromium" tests="4" failures="0" skipped="0" time="2.357" errors="0">
+<testcase name="Comparador de preços e ranking › exibe ranking, total por loja, distância e economia (menor total)" classname="compare.spec.ts" time="0.233">
+</testcase>
+<testcase name="Comparador de preços e ranking › mostra preço por produto, sem preço e desatualizado" classname="compare.spec.ts" time="0.132">
+</testcase>
+<testcase name="Comparador de preços e ranking › ordena por menor distância e por custo-benefício" classname="compare.spec.ts" time="0.235">
+</testcase>
+<testcase name="Comparador de preços e ranking › raio maior inclui loja distante; raio pequeno sem lojas sugere ampliar (CT12)" classname="compare.spec.ts" time="1.757">
+</testcase>
+</testsuite>
+<testsuite name="errors.spec.ts" timestamp="2026-12-22T01:01:17.556Z" hostname="desktop-chromium" tests="4" failures="0" skipped="0" time="1.821" errors="0">
+<testcase name="Tratamento de erros na interface › falha de serviço mostra erro e permite tentar novamente" classname="errors.spec.ts" time="0.251">
+</testcase>
+<testcase name="Tratamento de erros na interface › servidor fora do ar mostra mensagem de conexão" classname="errors.spec.ts" time="0.092">
+</testcase>
+<testcase name="Tratamento de erros na interface › indicador de carregamento é exibido enquanto a API responde" classname="errors.spec.ts" time="1.384">
+</testcase>
+<testcase name="Tratamento de erros na interface › rota inexistente mostra página não encontrada" classname="errors.spec.ts" time="0.094">
+</testcase>
+</testsuite>
+<testsuite name="prices.spec.ts" timestamp="2026-12-22T01:01:17.556Z" hostname="desktop-chromium" tests="3" failures="0" skipped="0" time="1.719" errors="0">
+<testcase name="Preços e ofertas › publica preço associado a produto e unidade, edita como oferta e consulta histórico" classname="prices.spec.ts" time="1.138">
+</testcase>
+<testcase name="Preços e ofertas › valida preço maior que zero e preço normal da oferta" classname="prices.spec.ts" time="0.468">
+</testcase>
+<testcase name="Preços e ofertas › mostra preço em revisão (CT15) e desatualizado (CT10) da carga inicial" classname="prices.spec.ts" time="0.113">
+</testcase>
+</testsuite>
+<testsuite name="products.spec.ts" timestamp="2026-12-22T01:01:17.556Z" hostname="desktop-chromium" tests="3" failures="0" skipped="0" time="3.244" errors="0">
+<testcase name="Catálogo de produtos › cadastra, pesquisa por nome e EAN, edita e inativa" classname="products.spec.ts" time="1.856">
+</testcase>
+<testcase name="Catálogo de produtos › CT06 — pesquisa sem resultado mostra estado vazio" classname="products.spec.ts" time="0.916">
+</testcase>
+<testcase name="Catálogo de produtos › EAN inválido e EAN duplicado são rejeitados com mensagem" classname="products.spec.ts" time="0.472">
+</testcase>
+</testsuite>
+<testsuite name="shopping-list.spec.ts" timestamp="2026-12-22T01:01:17.556Z" hostname="desktop-chromium" tests="1" failures="0" skipped="0" time="1.439" errors="0">
+<testcase name="Lista de compras › cria lista, inclui produtos, altera quantidades e remove itens" classname="shopping-list.spec.ts" time="1.439">
+</testcase>
+</testsuite>
+<testsuite name="supermarkets.spec.ts" timestamp="2026-12-22T01:01:17.556Z" hostname="desktop-chromium" tests="3" failures="0" skipped="0" time="1.985" errors="0">
+<testcase name="Cadastro de supermercados › cadastra supermercado, adiciona unidade e aprova" classname="supermarkets.spec.ts" time="0.819">
+</testcase>
+<testcase name="Cadastro de supermercados › edita e inativa supermercado (exclusão lógica)" classname="supermarkets.spec.ts" time="0.763">
+</testcase>
+<testcase name="Cadastro de supermercados › valida CNPJ no formulário" classname="supermarkets.spec.ts" time="0.403">
+</testcase>
+</testsuite>
+<testsuite name="responsive.spec.ts" timestamp="2026-12-22T01:01:17.556Z" hostname="mobile-chromium" tests="1" failures="0" skipped="0" time="0.66" errors="0">
+<testcase name="layout responsivo: menu móvel e comparador em tela pequena" classname="responsive.spec.ts" time="0.66">
+</testcase>
+</testsuite>
+</testsuites>

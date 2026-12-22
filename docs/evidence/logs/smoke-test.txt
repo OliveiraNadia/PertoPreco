@@ -1,0 +1,59 @@
+PertoPreço smoke test — http://localhost:8080 (correlation id smoke-1797901035)
+
+▶ Microsserviço 1 — Supermercados
+  ✔ POST   /api/supermarkets                                       HTTP 201
+  ✔ GET    /api/supermarkets/{id}                                  HTTP 200
+  ✔ GET    /api/supermarkets?search=                               HTTP 200
+  ✔ PUT    /api/supermarkets/{id}                                  HTTP 200
+  ✔   nome atualizado persistido
+  ✔ POST   /api/supermarkets/{id}/units                            HTTP 201
+  ✔ PATCH  /api/units/{id}/status (aprovar)                        HTTP 200
+  ✔ GET    /api/units?lat&lng&radiusKm (busca por raio)            HTTP 200
+  ✔   unidade aprovada encontrada no raio
+  ✔ POST   /api/supermarkets com CNPJ inválido                    HTTP 400
+
+▶ Microsserviço 2 — Catálogo de Produtos
+  ✔ POST   /api/products                                           HTTP 201
+  ✔ GET    /api/products/{id}                                      HTTP 200
+  ✔ GET    /api/products/ean/{ean}                                 HTTP 200
+  ✔ GET    /api/products?search=                                   HTTP 200
+  ✔ PUT    /api/products/{id}                                      HTTP 200
+  ✔   embalagem atualizada (2 kg)
+
+▶ Comunicação assíncrona (RabbitMQ) — réplicas no serviço de Preços
+  ✔ ProductCreated/Updated consumido → réplica do produto
+  ✔ UnitCreated/UnitStatusChanged consumido → réplica da unidade
+
+▶ Microsserviço 3 — Preços e Ofertas
+  ✔ POST   /api/prices                                             HTTP 201
+  ✔   validade padrão de 7 dias (PR05)
+  ✔ GET    /api/prices/{id}                                        HTTP 200
+  ✔ GET    /api/prices?productId=                                  HTTP 200
+  ✔ PUT    /api/prices/{id} (vira oferta)                          HTTP 200
+  ✔   desconto calculado
+  ✔ GET    /api/prices/{id}/history                                HTTP 200
+  ✔   histórico com criação e alteração
+  ✔ POST   /api/prices inválido                                   HTTP 400
+
+▶ Microsserviço 4 — Listas de Compras (+ comunicação síncrona)
+  ✔ POST   /api/shopping-lists                                     HTTP 201
+  ✔ POST   /api/shopping-lists/{id}/items (valida no Catálogo)    HTTP 200
+  ✔ PUT    /api/shopping-lists/{id}/items/{itemId}                 HTTP 200
+  ✔ GET    /api/shopping-lists/{id}                                HTTP 200
+  ✔ GET    /api/shopping-lists                                     HTTP 200
+  ✔ PUT    /api/shopping-lists/{id}                                HTTP 200
+  ✔ GET    /api/shopping-lists/{id}/comparison                     HTTP 200
+  ✔   Listas → Supermercados → Preços: total 3 × 8,90 = 26,70
+  ✔ DELETE /api/shopping-lists/{id}/items/{itemId}                 HTTP 200
+  ✔ DELETE /api/shopping-lists/{id}                                HTTP 204
+  ✔ GET    lista excluída                                         HTTP 404
+
+▶ Exclusões lógicas
+  ✔ DELETE /api/prices/{id}                                        HTTP 204
+  ✔   preço inativo, mantido no histórico
+  ✔ DELETE /api/products/{id}                                      HTTP 204
+  ✔   produto inativo
+  ✔ DELETE /api/supermarkets/{id}                                  HTTP 204
+  ✔   supermercado e unidades inativos
+
+Resultado: 44 verificações aprovadas, 0 com falha.
