@@ -29,7 +29,7 @@
 15. [Passo a passo para demonstração](#15-passo-a-passo-para-demonstração)
 16. [Limitações conhecidas](#16-limitações-conhecidas)
 
-Documentação complementar: [arquitetura e diagramas](docs/architecture/README.md) · [APIs](docs/api/README.md) · [testes](docs/testing/README.md) · [deploy](docs/deployment/README.md) · [Teams](docs/deployment/teams-webhook.md) · [evidências e matriz de rastreabilidade](docs/evidence/README.md) · [roteiro do vídeo](docs/presentation/roteiro-video.md) · [relatório de conformidade](docs/COMPLIANCE.md)
+Documentação complementar: [arquitetura e diagramas](docs/architecture/README.md) · [APIs](docs/api/README.md) · [testes](docs/testing/README.md) · [deploy](docs/deployment/README.md) · [Teams](docs/deployment/teams-webhook.md) · [evidências e matriz de rastreabilidade](docs/evidence/README.md) · [apresentação (PowerPoint)](docs/presentation/PertoPreco_Trabalho2.pptx) · [roteiro do vídeo](docs/presentation/roteiro-video.md) · [relatório de conformidade](docs/COMPLIANCE.md)
 
 ---
 
@@ -251,7 +251,7 @@ CodeQL (C# + TypeScript)
 CD (cd.yml): GHCR → ECR → ECS, condicionado a AWS_DEPLOY_ENABLED + credenciais OIDC
 ```
 
-O pipeline para se qualquer teste falhar e publica TRX, relatório do Playwright e logs dos containers como artefatos. **O CD para a AWS não foi executado** (não há conta AWS para o trabalho). O workflow está pronto e documentado em [docs/deployment](docs/deployment/README.md#cd--o-que-falta-para-produção).
+Última execução na `main`: [12/12 jobs com sucesso](https://github.com/OliveiraNadia/PertoPreco/actions/runs/50943455816), com imagens publicadas no GHCR ([captura](docs/evidence/screenshots/12-github-actions-ci.png)). O pipeline para se qualquer teste falhar e publica TRX, relatório do Playwright e logs dos containers como artefatos. **O CD para a AWS não foi executado** (não há conta AWS para o trabalho). O workflow está pronto e documentado em [docs/deployment](docs/deployment/README.md#cd--o-que-falta-para-produção).
 
 ## 14. Variáveis de ambiente
 
