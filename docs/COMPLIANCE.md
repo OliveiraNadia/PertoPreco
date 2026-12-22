@@ -12,7 +12,7 @@ Um item só é **CONCLUÍDO** se tiver implementação funcional e evidência re
 | 5 | Comunicação síncrona API + Swagger | 1,0 | **CONCLUÍDO** | comparação entre 3 serviços; Swagger em :5101–:5105; 503 tratado | — |
 | 6 | Comunicação assíncrona por eventos | 1,0 | **CONCLUÍDO** | `logs/event-flow.md`; testes de idempotência e de retry → DLQ | — |
 | 7 | Front-end funcional | 2,0 | **CONCLUÍDO** | 6 telas integradas; 21 testes Playwright | — |
-| 8 | Webhook Microsoft Teams | 0,5 | **PARCIAL** | envio verificado contra um endpoint capturado (integração); falhas e retry testados | URL do canal real em `.env`; enviar e registrar a mensagem recebida ([guia](deployment/teams-webhook.md)) |
+| 8 | Webhook Microsoft Teams | 0,5 | **PARCIAL** | envio verificado contra um endpoint capturado (integração); falhas e retry testados | Entrega em canal real não realizada nesta entrega (URL não configurada). Para concluir: [guia](deployment/teams-webhook.md) |
 | 9 | Pipeline CI/CD | 0,5 | **CONCLUÍDO** | [execução #24 na main](https://github.com/OliveiraNadia/PertoPreco/actions/runs/50943455816): 12/12 jobs verdes (build, testes, Trivy, imagens no GHCR); CodeQL verde | — (CD na AWS documentado como condicionado a credenciais, não executado) |
 
 **Pontuação com evidência comprovada: 9,5 de 10.** Os 0,5 ponto restantes (webhook) dependem só da URL do canal do Teams. O código está pronto e testado.
@@ -25,12 +25,12 @@ Um item só é **CONCLUÍDO** se tiver implementação funcional e evidência re
 | Diagramas (arquitetura, comunicação, eventos, Docker, CI/CD) | CONCLUÍDO (`docs/architecture`, Mermaid validado na renderização) |
 | Documentação de testes, API e deploy | CONCLUÍDO |
 | Matriz de rastreabilidade e checklist | CONCLUÍDO (`docs/evidence/README.md`) |
-| Apresentação PowerPoint no modelo da FIAP | CONCLUÍDO (`docs/presentation/PertoPreco_Trabalho2.pptx`); falta o link do vídeo |
+| Apresentação PowerPoint no modelo da FIAP | CONCLUÍDO (`docs/presentation/PertoPreco_Trabalho2.pptx`); sem link de vídeo (não entregue) |
 | Roteiro do vídeo | CONCLUÍDO (`docs/presentation/roteiro-video.md`) |
-| Vídeo de demonstração (Loom) | **NÃO CONCLUÍDO**: gravação a ser feita pela equipe |
+| Vídeo de demonstração (Loom) | **NÃO CONCLUÍDO**: não entregue nesta versão (roteiro disponível) |
 | Link do GitHub | CONCLUÍDO (repositório público) |
 
-## Como fechar as pendências
+## Como fechar as pendências (após a entrega, se desejado)
 
 1. **Teams**:
    - No canal: ⋯ → Workflows → "Enviar alertas de webhook a um canal" e copie a URL.

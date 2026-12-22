@@ -14,7 +14,7 @@ Nada foi simulado. Onde falta a evidência, o item aparece como **PENDENTE**.
 | 5 | Comunicação síncrona + Swagger (1,0) | REST entre Listas → Catálogo, Supermercados, Preços; Swagger em :5101–:5105 | [`screenshots/08..11-swagger-*.png`](screenshots/); testes `Comparison_orchestrates...` e `Comparison_returns_503...` | Chamadas HTTP funcionais e contratos documentados | ✅ comparação orquestrada entre 3 serviços; 503 tratado |
 | 6 | Comunicação assíncrona (1,0) | RabbitMQ, outbox, consumidores idempotentes, retry, DLQ | [`logs/event-flow.md`](logs/event-flow.md); testes `Duplicate_event...`, `Failing_event_is_retried_then_dead_lettered...`, `Product_update_event_refreshes...` | Evento publicado, consumido e processado, visível em log ou consulta | ✅ `ProductCreated` publicado → consumido por Preços → réplica consultável; retry → DLQ comprovado |
 | 7 | Front-end (2,0) | React + TypeScript (`frontend/`), 6 telas | [`screenshots/01..07`](screenshots/); suíte Playwright | Telas funcionais integradas às APIs | ✅ 6 telas com dados reais; 21 testes de UI aprovados |
-| 8 | Webhook Teams (0,5) | Worker `Notifications` → Adaptive Card | Testes `TeamsEventHandlerTests`, `Price_crud..._teams_notification`, `Failing_event...alert_reaches_teams`; [guia](../deployment/teams-webhook.md) | Mensagem recebida em um canal do Teams | ⚠️ **PENDENTE**: o envio foi verificado contra um endpoint capturado; a entrega no canal real aguarda a URL do webhook |
+| 8 | Webhook Teams (0,5) | Worker `Notifications` → Adaptive Card | Testes `TeamsEventHandlerTests`, `Price_crud..._teams_notification`, `Failing_event...alert_reaches_teams`; [guia](../deployment/teams-webhook.md) | Mensagem recebida em um canal do Teams | ⚠️ **PARCIAL**: o envio foi verificado contra um endpoint capturado; a entrega em canal real não foi realizada nesta entrega |
 | 9 | CI/CD (0,5) | `.github/workflows/ci.yml`, `codeql.yml`, `cd.yml` | [Execução #24 na main](https://github.com/OliveiraNadia/PertoPreco/actions/runs/50943455816) · [`screenshots/12-github-actions-ci.png`](screenshots/12-github-actions-ci.png) · CodeQL na main: sucesso | Pipeline executa build, testes, qualidade e imagens com sucesso | ✅ 12/12 jobs com sucesso em 8 min 53 s (commit `ca7ebd6`): 95 unitários, 16 de integração, smoke 44/44, 21 de UI, 6 imagens com Trivy publicadas no GHCR. CD na AWS não executado (sem conta) |
 
 ## Checklist de validação final
@@ -30,13 +30,13 @@ Nada foi simulado. Onde falta a evidência, o item aparece como **PENDENTE**.
 - [x] Swagger disponível nos 5 serviços
 - [x] Eventos publicados e consumidos (logs + réplicas + testes)
 - [x] Front-end integrado às APIs
-- [ ] **Webhook do Teams funcionando em canal real** (pendente: URL do canal)
+- [ ] **Webhook do Teams funcionando em canal real** (não realizado nesta entrega)
 - [x] Pipeline GitHub Actions executado
 - [x] README atualizado (16 seções)
 - [x] Diagramas atualizados (arquitetura, comunicação, eventos, Docker, CI/CD)
 - [x] Apresentação PowerPoint preenchida (`docs/presentation/PertoPreco_Trabalho2.pptx`)
 - [x] Link do GitHub validado (repositório público: <https://github.com/OliveiraNadia/PertoPreco>)
-- [ ] **Vídeo de demonstração gravado** (pendente: gravação pela equipe, [roteiro](../presentation/roteiro-video.md))
+- [ ] **Vídeo de demonstração gravado** (não entregue nesta versão; [roteiro](../presentation/roteiro-video.md))
 
 ## Arquivos
 

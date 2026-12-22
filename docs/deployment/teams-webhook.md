@@ -44,6 +44,6 @@ No GitHub Actions o webhook **não** é configurado (os testes usam um endpoint 
 |---|---|
 | Código do envio, filtro, retry, DLQ, idempotência, registro do resultado | Implementado e testado (unitários `TeamsEventHandlerTests`, `TeamsMessageBuilderTests`; integração confirmando o POST com o conteúdo esperado) |
 | URL por variável de ambiente, fora do código | Implementado (`TEAMS_WEBHOOK_URL` → `Teams__WebhookUrl`) |
-| **Mensagem recebida em um canal real do Teams** | **PENDENTE** — aguardando a URL do webhook do canal da equipe. Sem ela, as notificações são registradas como *Skipped* ("Webhook do Teams não configurado"). |
+| **Mensagem recebida em um canal real do Teams** | **NÃO REALIZADA nesta entrega** — o webhook do canal não foi configurado. Sem ela, as notificações são registradas como *Skipped* ("Webhook do Teams não configurado"). |
 
 Quando a URL for configurada e a mensagem aparecer no canal, registrar a captura em `docs/evidence/screenshots/13-teams-mensagem.png` e atualizar este quadro e a matriz de evidências.

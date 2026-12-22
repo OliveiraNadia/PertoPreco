@@ -196,7 +196,7 @@ Confiabilidade: outbox, publisher confirms, ack manual, **retry** (fila `.retry`
 
 O worker de Notificações consome os eventos e envia um **Adaptive Card** com nome do evento, data/hora, descrição e identificação do supermercado ou produto. A URL vem **somente** de `TEAMS_WEBHOOK_URL` (arquivo `.env`, fora do Git). Falhas transitórias (408/429/5xx/rede) seguem para retry e DLQ; falhas permanentes e envios ignorados são registrados e aparecem no Dashboard.
 
-> **Situação:** implementação testada com um endpoint capturado nos testes de integração. **A entrega em um canal real do Teams está pendente da URL do webhook.** Passo a passo: [docs/deployment/teams-webhook.md](docs/deployment/teams-webhook.md).
+> **Situação:** implementação testada com um endpoint capturado nos testes de integração. **A entrega em um canal real do Teams não foi realizada nesta entrega (webhook do canal não configurado).** Passo a passo: [docs/deployment/teams-webhook.md](docs/deployment/teams-webhook.md).
 
 ## 11. Testes automatizados
 
@@ -287,7 +287,8 @@ Roteiro cronometrado do vídeo: [docs/presentation/roteiro-video.md](docs/presen
 | Limitação | Observação |
 |---|---|
 | **Autenticação e perfis** (US01, CT01–CT02) não implementados | Todas as telas são abertas. No Trabalho 1 isso fica no Cognito + API Gateway. A arquitetura já isola o gateway (nginx) para recebê-la. |
-| **Webhook do Teams: entrega real pendente** | Falta a URL do canal ([como configurar](docs/deployment/teams-webhook.md)). |
+| **Webhook do Teams: entrega real não realizada** | Implementado e testado; o canal não foi configurado ([como configurar](docs/deployment/teams-webhook.md)). |
+| **Vídeo de demonstração não entregue** | O roteiro está em [docs/presentation/roteiro-video.md](docs/presentation/roteiro-video.md); a aplicação pode ser executada com `docker compose up --build`. |
 | **CD na AWS não executado** | Sem conta e credenciais AWS. CI, imagens e publicação no GHCR estão implementados. |
 | Geolocalização | Distância em **linha reta** (Haversine), não rota. Não há geocodificação de CEP: as coordenadas são informadas ou escolhidas entre pontos de referência, ou vêm do GPS do navegador. |
 | Importação de planilha de preços (US10, CT13), alertas push ao consumidor (US12, CT17), app móvel | Fora do MVP. Os preços são cadastrados individualmente e as ofertas são notificadas no Teams. |
