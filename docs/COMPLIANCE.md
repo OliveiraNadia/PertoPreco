@@ -25,9 +25,9 @@ Um item só é **CONCLUÍDO** se tiver implementação funcional e evidência re
 | Diagramas (arquitetura, comunicação, eventos, Docker, CI/CD) | CONCLUÍDO (`docs/architecture`, Mermaid validado na renderização) |
 | Documentação de testes, API e deploy | CONCLUÍDO |
 | Matriz de rastreabilidade e checklist | CONCLUÍDO (`docs/evidence/README.md`) |
-| Apresentação PowerPoint no modelo da FIAP | CONCLUÍDO (`docs/presentation/PertoPreco_Trabalho2.pptx`); sem link de vídeo (não entregue) |
+| Apresentação PowerPoint no modelo da FIAP | CONCLUÍDO (`docs/presentation/PertoPreco_Trabalho2.pptx`); com link do vídeo |
 | Roteiro do vídeo | CONCLUÍDO (`docs/presentation/roteiro-video.md`) |
-| Vídeo de demonstração (Loom) | **NÃO CONCLUÍDO**: não entregue nesta versão (roteiro disponível) |
+| Vídeo de demonstração (Loom) | CONCLUÍDO (https://www.loom.com/share/61917e5794e2419dbbd6bd7a821a91ba) |
 | Link do GitHub | CONCLUÍDO (repositório público) |
 
 ## Como fechar as pendências (após a entrega, se desejado)

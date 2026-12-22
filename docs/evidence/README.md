@@ -36,7 +36,7 @@ Nada foi simulado. Onde falta a evidência, o item aparece como **PENDENTE**.
 - [x] Diagramas atualizados (arquitetura, comunicação, eventos, Docker, CI/CD)
 - [x] Apresentação PowerPoint preenchida (`docs/presentation/PertoPreco_Trabalho2.pptx`)
 - [x] Link do GitHub validado (repositório público: <https://github.com/OliveiraNadia/PertoPreco>)
-- [ ] **Vídeo de demonstração gravado** (não entregue nesta versão; [roteiro](../presentation/roteiro-video.md))
+- [x] Vídeo de demonstração gravado ([Loom](https://www.loom.com/share/61917e5794e2419dbbd6bd7a821a91ba))
 
 ## Arquivos
 
